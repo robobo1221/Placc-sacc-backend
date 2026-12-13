@@ -2,7 +2,7 @@ services:
   db:
     container_name: placcZaccDb
     restart: unless-stopped
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     ports:
       - '5432:5432'
 
@@ -10,8 +10,8 @@ services:
       - .env
 
     volumes:
-      # Postgres 18 images keep their data under /var/lib/postgresql/<major>/; the 16 data stays in ./data/db
-      - ./data/pg18:/var/lib/postgresql
+      # Postgres 18+ images keep their data under /var/lib/postgresql/<major>/; the 18 data stays in ./data/pg18
+      - ./data/pg19:/var/lib/postgresql
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
